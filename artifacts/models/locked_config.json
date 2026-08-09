@@ -1,0 +1,5 @@
+{
+    "model": "Standard XGBoost",
+    "calibration": "isotonic",
+    "locked_threshold": 0.31
+}

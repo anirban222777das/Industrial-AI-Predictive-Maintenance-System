@@ -1,0 +1,42 @@
+{
+    "machine_id": "MACHINE_1526",
+    "raw_xgboost_prob": 0.31658869981765747,
+    "failure_probability": 0.41424308717250824,
+    "threshold": 0.31,
+    "prediction": 1,
+    "actual": 0,
+    "top_risk_factors": [
+        {
+            "feature": "Torque [Nm]",
+            "impact": 5.005324654039899,
+            "direction": "increases_risk"
+        },
+        {
+            "feature": "Rotational speed [rpm]",
+            "impact": 1.8184186136876332,
+            "direction": "increases_risk"
+        },
+        {
+            "feature": "Type_L",
+            "impact": 0.14059542404733297,
+            "direction": "increases_risk"
+        }
+    ],
+    "protective_factors": [
+        {
+            "feature": "Air temperature [K]",
+            "impact": -0.4609297550593324,
+            "direction": "decreases_risk"
+        },
+        {
+            "feature": "Process temperature [K]",
+            "impact": -0.36338125864131865,
+            "direction": "decreases_risk"
+        },
+        {
+            "feature": "Type_M",
+            "impact": -0.10730687337519504,
+            "direction": "decreases_risk"
+        }
+    ]
+}

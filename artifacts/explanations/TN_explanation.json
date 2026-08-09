@@ -1,0 +1,37 @@
+{
+    "machine_id": "MACHINE_1268",
+    "raw_xgboost_prob": 0.0003459523431956768,
+    "failure_probability": 0.00032362460624426605,
+    "threshold": 0.31,
+    "prediction": 0,
+    "actual": 0,
+    "top_risk_factors": [
+        {
+            "feature": "Type_M",
+            "impact": 0.20191598970513974,
+            "direction": "increases_risk"
+        },
+        {
+            "feature": "Rotational speed [rpm]",
+            "impact": 0.01934430327958303,
+            "direction": "increases_risk"
+        }
+    ],
+    "protective_factors": [
+        {
+            "feature": "Torque [Nm]",
+            "impact": -0.6194577898549887,
+            "direction": "decreases_risk"
+        },
+        {
+            "feature": "Air temperature [K]",
+            "impact": -0.431945449669448,
+            "direction": "decreases_risk"
+        },
+        {
+            "feature": "Tool wear [min]",
+            "impact": -0.3185774712232611,
+            "direction": "decreases_risk"
+        }
+    ]
+}

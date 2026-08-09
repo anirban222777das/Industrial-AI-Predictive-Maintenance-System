@@ -1,0 +1,42 @@
+{
+    "machine_id": "MACHINE_4817",
+    "raw_xgboost_prob": 0.2514779269695282,
+    "failure_probability": 0.07327290400862693,
+    "threshold": 0.31,
+    "prediction": 0,
+    "actual": 1,
+    "top_risk_factors": [
+        {
+            "feature": "Tool wear [min]",
+            "impact": 4.491134088674692,
+            "direction": "increases_risk"
+        },
+        {
+            "feature": "Air temperature [K]",
+            "impact": 0.6525124205892349,
+            "direction": "increases_risk"
+        },
+        {
+            "feature": "Process temperature [K]",
+            "impact": 0.5929841275197855,
+            "direction": "increases_risk"
+        }
+    ],
+    "protective_factors": [
+        {
+            "feature": "Torque [Nm]",
+            "impact": -0.05295919323388812,
+            "direction": "decreases_risk"
+        },
+        {
+            "feature": "Type_M",
+            "impact": -0.047568575924927664,
+            "direction": "decreases_risk"
+        },
+        {
+            "feature": "Rotational speed [rpm]",
+            "impact": -0.034163359122837605,
+            "direction": "decreases_risk"
+        }
+    ]
+}
