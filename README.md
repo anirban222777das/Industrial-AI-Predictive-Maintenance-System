@@ -75,8 +75,9 @@ For more details, see [Explainability Documentation](docs/explainability.md).
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/industrial-ai-predictive-maintenance-system.git
-cd industrial-ai-predictive-maintenance-system
+git clone https://github.com/anirban222777das/Industrial-AI-Predictive-Maintenance-System.git
+cd Industrial-AI-Predictive-Maintenance-System
+
 ```
 
 ### 2. Backend Setup (Python)
