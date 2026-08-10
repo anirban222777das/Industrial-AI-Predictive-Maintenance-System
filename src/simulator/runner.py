@@ -10,6 +10,11 @@ class FactoryRunner:
     def __init__(self, num_machines=1000, seed=42):
         self.sim = FactorySimulator(num_machines=num_machines, random_seed=seed, history_size=5)
         
+        # Demo state
+        self.demo_machine_id = None
+        self.demo_end_tick = 0
+        self.demo_start_tick = 0
+        
         # Load locked ML pipeline
         self.ml_pipeline = joblib.load('artifacts/models/locked_xgboost_pipeline.joblib')
         
@@ -18,7 +23,7 @@ class FactoryRunner:
             
         self.threshold = self.config['locked_threshold']
         
-        # We need the preprocessor and base estimator for on-demand SHAP
+        # We need the preprocessor and base estimator for on-demand SHAP and tree visualization
         self.preprocessor = self.ml_pipeline.named_steps['preprocessor']
         self.calibrator = self.ml_pipeline.named_steps['classifier']
         self.base_xgb = self.calibrator.calibrated_classifiers_[0].estimator
@@ -28,19 +33,8 @@ class FactoryRunner:
             self.explainer = shap.TreeExplainer(self.base_xgb)
             self.use_tree_explainer = True
         except Exception as e:
-            # SHAP BUG FALLBACK:
-            # XGBoost >= 3.0 changed its internal tree dump format, which crashes shap.TreeExplainer 
-            # with: "could not convert string to float: '[3.3984374E-2]'".
-            # We fallback to the model-agnostic shap.Explainer which treats the model as a black box.
-            # IMPORTANT: This fallback is strictly ONLY used for on-demand SHAP explanations in 
-            # `get_shap_explanation()`. 
-            # Normal high-frequency production ML inference natively uses the locked 
-            # `self.ml_pipeline.predict_proba` and does NOT use this dummy dataset.
             def model_predict(data):
                 return self.base_xgb.predict(data, output_margin=True)
-            
-            # The exact explainer requires a background dataset shape to understand the feature space.
-            # After our preprocessor, the 6 raw features become 8 features (5 num + 3 One-Hot categories).
             dummy_bg = np.zeros((1, 8)) 
             self.explainer = shap.Explainer(model_predict, dummy_bg)
             self.use_tree_explainer = False
@@ -52,6 +46,14 @@ class FactoryRunner:
         cat_out_cols = cat_encoder.get_feature_names_out(['Type'])
         num_cols = ['Air temperature [K]', 'Process temperature [K]', 'Rotational speed [rpm]', 'Torque [Nm]', 'Tool wear [min]']
         self.feature_names = num_cols + list(cat_out_cols)
+        
+    def start_demo(self, machine_id: str, duration_ticks: int):
+        self.demo_machine_id = machine_id
+        self.demo_start_tick = self.sim.tick_count
+        self.demo_end_tick = self.sim.tick_count + duration_ticks
+
+    def stop_demo(self):
+        self.demo_machine_id = None
         
     def get_shap_explanation(self, machine_features: pd.DataFrame) -> dict:
         """On-demand SHAP explanation for a single machine."""
@@ -79,6 +81,24 @@ class FactoryRunner:
         # 1. Advance physics simulator (ground truth)
         self.sim.tick()
         
+        # 1b. Inject Controlled Demonstration override if active
+        if self.demo_machine_id:
+            if self.sim.tick_count > self.demo_end_tick:
+                self.demo_machine_id = None
+            else:
+                progress = min(1.0, (self.sim.tick_count - self.demo_start_tick) / max(1, self.demo_end_tick - self.demo_start_tick))
+                mask = self.sim.state["machine_id"] == self.demo_machine_id
+                
+                # Smoothly interpolate observable features to known critical values
+                # Target: Tool Wear=240, Torque=65, Speed=1400, Air=300, Process=310
+                # We do NOT touch health_state or ground_truth_failure.
+                base_wear = self.sim.state.loc[mask, "Tool wear [min]"].values[0]
+                self.sim.state.loc[mask, "Tool wear [min]"] = max(base_wear, 200.0 + (progress * 40.0))
+                self.sim.state.loc[mask, "Torque [Nm]"] = 55.0 + (progress * 10.0)
+                self.sim.state.loc[mask, "Rotational speed [rpm]"] = 1450.0 - (progress * 50.0)
+                self.sim.state.loc[mask, "Air temperature [K]"] = 298.0 + (progress * 2.0)
+                self.sim.state.loc[mask, "Process temperature [K]"] = 308.0 + (progress * 2.0)
+                
         # 2. Extract ML features ONLY
         ml_features = self.sim.get_ml_features()
         

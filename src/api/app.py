@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 import asyncio
 import json
 
-from src.api.endpoints import factory, machines, alerts, evaluation
+from src.api.endpoints import factory, machines, alerts, evaluation, demo, explain
 from src.api.websocket import ws_manager
 from src.api.state import factory_state
 
@@ -82,6 +82,8 @@ app.include_router(factory.router, prefix="/api/factory", tags=["Factory"])
 app.include_router(machines.router, prefix="/api/machines", tags=["Machines"])
 app.include_router(alerts.router, prefix="/api/alerts", tags=["Alerts"])
 app.include_router(evaluation.router, prefix="/api/evaluation", tags=["Evaluation"])
+app.include_router(demo.router, prefix="/api/demo", tags=["Demo"])
+app.include_router(explain.router, prefix="/api/explain", tags=["Explain"])
 
 @app.websocket("/ws/factory")
 async def websocket_endpoint(websocket: WebSocket):

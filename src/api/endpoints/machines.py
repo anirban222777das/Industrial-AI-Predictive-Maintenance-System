@@ -54,11 +54,7 @@ async def get_machine_history(machine_id: str):
     # We must filter out ground_truth_failure and health_state from history
     filtered_history = []
     
-    # Need ml_probability and prediction from history... 
-    # Wait, in Step 10 engine.py, history only stores observable features + ground_truth_failure + health_state.
-    # It does NOT store ml_prediction because it's recorded BEFORE inference!
-    # Let's just return the observable features and default probability to 0 for historical ticks if not tracked.
-    # Actually, we can just return what we have without the ground truth.
+    # Therefore, history items do not contain failure_probability or prediction.
     for record in history:
         filtered_history.append(MachineTelemetry(
             machine_id=machine_id,
@@ -71,7 +67,7 @@ async def get_machine_history(machine_id: str):
                 "Torque [Nm]": record["Torque [Nm]"],
                 "Tool wear [min]": record["Tool wear [min]"]
             },
-            failure_probability=0.0, # Not saved historically in Step 10 by default
+            failure_probability=0.0, # Not saved historically by default
             prediction=0
         ))
         

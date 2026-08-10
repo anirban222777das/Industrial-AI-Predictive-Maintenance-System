@@ -26,7 +26,7 @@ def main():
         X, y, test_size=0.20, random_state=42, stratify=y
     )
     
-    # Load Preprocessor from Step 3
+    # Load Preprocessor
     preprocessor = joblib.load('artifacts/models/preprocessor.pkl')
     
     # Create Full Pipelines

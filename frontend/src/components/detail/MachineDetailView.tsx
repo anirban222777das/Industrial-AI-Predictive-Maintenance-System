@@ -4,6 +4,8 @@ import { useDashboardStore } from '../../store/useDashboardStore';
 import { X, Cpu, Thermometer, Disc, Gauge, Activity } from 'lucide-react';
 import { SensorCharts } from './SensorCharts';
 import { ShapPanel } from './ShapPanel';
+import { DemoControls } from '../demo/DemoControls';
+import { XGBoostTreeView } from './XGBoostTreeView';
 
 export function MachineDetailView() {
     const selectedMachineId = useDashboardStore(state => state.selectedMachineId);
@@ -59,6 +61,9 @@ export function MachineDetailView() {
             </div>
 
             <div className="p-4 space-y-6">
+                {/* Demo Controls */}
+                <DemoControls machineId={data.machine_id} />
+
                 {/* Probability Card */}
                 <div className="bg-industrial-800 p-4 rounded border border-industrial-700 flex justify-between items-center">
                     <div>
@@ -79,13 +84,21 @@ export function MachineDetailView() {
                     <SensorCard title="Tool Wear" val={data["Tool wear [min]"]} unit="min" icon={<Activity size={16}/>} />
                 </div>
 
+                {/* XGBoost Tree View */}
+                <XGBoostTreeView machineData={data} />
+
+                {/* SHAP Explanation */}
+                <div>
+                    <div className="text-xs text-gray-400 mb-2 px-1">
+                        <strong>SHAP:</strong> Feature contribution across the entire model ensemble.
+                    </div>
+                    <ShapPanel machineId={data.machine_id} />
+                </div>
+
                 {/* History Charts */}
                 {data.history && data.history.length > 0 && (
                     <SensorCharts history={data.history} />
                 )}
-
-                {/* SHAP Explanation */}
-                <ShapPanel machineId={data.machine_id} />
             </div>
         </div>
     );

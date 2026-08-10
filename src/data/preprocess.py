@@ -87,7 +87,7 @@ def main():
     else:
         print(f"FAILURE: Leakage columns found: {leakage_found}")
 
-    # Save to disk for Step 4
+    # Save to disk for ML modeling
     os.makedirs('data/processed', exist_ok=True)
     os.makedirs('artifacts/models', exist_ok=True)
     np.save('data/processed/X_train.npy', X_train_transformed)

@@ -37,7 +37,7 @@ describe('Dashboard Component & Privacy Tests', () => {
     beforeEach(() => {
         // Reset Zustand store
         useDashboardStore.setState({
-            wsConnected: true,
+            wsStatus: 'CONNECTED',
             snapshot: {
                 timestamp_tick: 42,
                 total_machines: 5000,
