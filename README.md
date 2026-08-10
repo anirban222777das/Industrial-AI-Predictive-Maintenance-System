@@ -141,7 +141,7 @@ By default, the simulator physics rely on a slow natural degradation curve. To q
 3. Open a Machine Detail View in the dashboard and click **Start Degradation**. 
 4. Watch the synthetic sensor overrides force the XGBoost model to trigger a prediction in under 15 seconds.
 
-*Note: This feature is strictly bounded and automatically expires. See [Demo Mode Documentation](docs/demo-and-explainability.md) for architecture details.*
+*Note: This feature is strictly bounded and automatically expires. See [Security Documentation](docs/security.md) for architecture and isolation details.*
 
 ---
 
