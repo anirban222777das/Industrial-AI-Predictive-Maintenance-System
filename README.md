@@ -1,10 +1,5 @@
 # Industrial AI Predictive Maintenance System
 
-<div align="center">
-  <img src="screenshots/techie-stereotypes.gif" width="45%" alt="Techie Stereotypes">
-  <img src="screenshots/ring-of.gif" width="45%" alt="Ring Of Fire">
-</div>
-
 An end-to-end AI/ML predictive maintenance platform that combines a synthetic industrial digital twin, calibrated XGBoost inference, real-time WebSocket telemetry, FastAPI services, and a React-based factory control center.
 
 ![Dashboard Overview](screenshots/dashboard.png)
@@ -214,3 +209,13 @@ This is a portfolio demonstration system, not a production-hardened enterprise d
 - **Single-Node**: Runs locally in memory; does not currently utilize Postgres, TimescaleDB, Kafka, or Kubernetes.
 
 For a full list of constraints and planned improvements, see [Limitations](docs/limitations.md).
+
+---
+
+## 🎭 Just For Fun...
+Building industrial predictive maintenance systems isn't *always* just about XGBoost trees and WebSockets! Here's a little behind-the-scenes look at the development process:
+
+<div align="center">
+  <img src="screenshots/techie-stereotypes.gif" width="45%" alt="Techie Stereotypes">
+  <img src="screenshots/ring-of.gif" width="45%" alt="Ring Of Fire">
+</div>
