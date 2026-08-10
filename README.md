@@ -1,5 +1,10 @@
 # Industrial AI Predictive Maintenance System
 
+<div align="center">
+  <img src="screenshots/techie-stereotypes.gif" width="45%" alt="Techie Stereotypes">
+  <img src="screenshots/ring-of.gif" width="45%" alt="Ring Of Fire">
+</div>
+
 An end-to-end AI/ML predictive maintenance platform that combines a synthetic industrial digital twin, calibrated XGBoost inference, real-time WebSocket telemetry, FastAPI services, and a React-based factory control center.
 
 ![Dashboard Overview](screenshots/dashboard.png)
