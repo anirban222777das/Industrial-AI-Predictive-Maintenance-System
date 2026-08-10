@@ -55,12 +55,16 @@ For more details, see [Architecture Documentation](docs/architecture.md).
 
 The project uses a highly calibrated **XGBoost ensemble** (100 trees), processed through `StandardScaler` and `OneHotEncoder`, and finalized with **Isotonic Calibration**. The classification boundary is mathematically locked at `0.31`.
 
+![Precision vs Recall](artifacts/plots/thresholds/precision_vs_recall.png)
+![Reliability Diagram](artifacts/plots/calibration/reliability_diagram.png)
+
 For more details, see [ML Pipeline Documentation](docs/ml-pipeline.md).
 
 ## 🔍 Explainability
 
 Because ML models shouldn't be black boxes in industrial settings, this project provides two distinct methods for explainability:
 1. **SHAP (SHapley Additive exPlanations)**: Macro-level analysis of feature contributions across the entire 100-tree ensemble.
+![SHAP Feature Importance](artifacts/plots/shap/beeswarm.png)
 2. **XGBoost Decision Tree Path Visualization**: Micro-level tracking of telemetry logic through a single tree in real-time.
 
 For more details, see [Explainability Documentation](docs/explainability.md).
